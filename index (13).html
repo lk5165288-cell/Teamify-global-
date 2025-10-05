@@ -1,0 +1,3601 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teamify Global</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src='//libtl.com/sdk.js' data-zone='9973396' data-sdk='show_9973396'></script>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #7209b7;
+            --success: #4cc9f0;
+            --warning: #f72585;
+            --background: #f8f9fa;
+            --surface: #ffffff;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --border: #e9ecef;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --nav-height: 70px;
+        }
+        
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding-bottom: var(--nav-height);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .card {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(255,255,255,0.8);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        
+        .view { 
+            display: none; 
+        }
+        
+        .view.active { 
+            display: block; 
+        }
+        
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .app-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-grow: 1;
+            justify-content: center;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .menu-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            width: 45px;
+            text-align: left;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+        
+        .nav-bottom {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--surface);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            z-index: 100;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+        
+        .nav-item.active {
+            color: var(--primary);
+            background: rgba(67, 97, 238, 0.1);
+        }
+        
+        .nav-icon {
+            font-size: 1.2rem;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .task-list, .video-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .task-item, .video-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: var(--surface);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .task-item:hover, .video-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .task-icon, .video-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .task-info, .video-info {
+            flex: 1;
+        }
+        
+        .task-title, .video-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .task-reward, .video-duration {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .referral-section {
+            text-align: center;
+            padding: 20px 0;
+        }
+        
+        .referral-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .referral-desc {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+        
+        .referral-link-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .referral-link {
+            padding: 12px 15px;
+            border: 1px dashed var(--primary);
+            border-radius: 10px;
+            background: rgba(67, 97, 238, 0.05);
+            font-size: 0.9rem;
+            text-align: center;
+            overflow-wrap: break-word;
+        }
+        
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .copy-btn:hover {
+            background: var(--secondary);
+        }
+        
+        .referral-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .referral-detail {
+            background: var(--surface);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .referral-detail-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .referral-detail-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .big-bonus-info {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .big-bonus-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .big-bonus-desc {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 25px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+            outline: none;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary);
+        }
+        
+        .btn-block {
+            width: 100%;
+        }
+        
+        .leaderboard {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .leaderboard-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .leaderboard-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .leaderboard-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: var(--surface);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .leaderboard-rank {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .rank-1 {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+        }
+        
+        .rank-2 {
+            background: linear-gradient(135deg, #C0C0C0, #A0A0A0);
+        }
+        
+        .rank-3 {
+            background: linear-gradient(135deg, #CD7F32, #8B4513);
+        }
+        
+        .rank-other {
+            background: var(--text-secondary);
+        }
+        
+        .leaderboard-info {
+            flex: 1;
+        }
+        
+        .leaderboard-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .leaderboard-value {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .sell-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .sell-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: var(--surface);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sell-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .sell-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .gmail-icon {
+            background: linear-gradient(135deg, #EA4335, #D14836);
+        }
+        
+        .facebook-icon {
+            background: linear-gradient(135deg, #1877F2, #0A5BC4);
+        }
+        
+        .instagram-icon {
+            background: linear-gradient(135deg, #E4405F, #C13584);
+        }
+        
+        .whatsapp-icon {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        
+        .telegram-icon {
+            background: linear-gradient(135deg, #0088CC, #006699);
+        }
+        
+        .sell-info {
+            flex: 1;
+        }
+        
+        .sell-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .sell-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--surface);
+            border-radius: 10px;
+            padding: 15px 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease, visibility 0.5s ease, top 0.5s ease;
+        }
+        
+        .notification.show {
+            opacity: 1;
+            visibility: visible;
+            top: 40px;
+        }
+        
+        .notification.success {
+            border-left: 4px solid var(--success);
+        }
+        
+        .notification.error {
+            border-left: 4px solid var(--warning);
+        }
+        
+        .notification-icon {
+            font-size: 1.2rem;
+        }
+        
+        .success .notification-icon {
+            color: var(--success);
+        }
+        
+        .error .notification-icon {
+            color: var(--warning);
+        }
+        
+        .notification-message {
+            flex: 1;
+        }
+        
+        .task-notice {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .task-notice-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #856404;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .task-notice-content {
+            font-size: 0.9rem;
+            color: #856404;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .video-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .video-stat {
+            background: var(--surface);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .video-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .video-stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .video-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .video-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .video-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .video-btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .video-btn-primary:hover {
+            background: var(--secondary);
+        }
+        
+        .video-btn-secondary {
+            background: var(--text-secondary);
+            color: white;
+        }
+        
+        .video-btn-secondary:hover {
+            background: var(--text-primary);
+        }
+        
+        .earnings-chart {
+            margin-top: 20px;
+        }
+        
+        .chart-container {
+            background: var(--surface);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .chart-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .chart-bar {
+            height: 20px;
+            background: var(--primary);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: var(--border);
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .home-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .home-stat {
+            background: var(--surface);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .home-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .home-stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .profile-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .profile-label {
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+        
+        .profile-value {
+            font-weight: 500;
+        }
+        
+        .status-verified {
+            color: var(--success);
+            font-weight: 600;
+        }
+        
+        .status-unverified {
+            color: var(--warning);
+            font-weight: 600;
+        }
+        
+        .profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .history-item {
+            padding: 15px;
+            background: var(--surface);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 15px;
+        }
+        
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .history-type {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .history-amount {
+            font-weight: 700;
+        }
+        
+        .history-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .history-status {
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            color: #ff9800;
+        }
+        
+        .status-approved {
+            color: var(--success);
+        }
+        
+        .status-rejected {
+            color: var(--warning);
+        }
+        
+        .dollar-rate {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: var(--surface);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .rate-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+        
+        .rate-label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .payment-method {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method.active {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+        
+        .payment-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .payment-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .amount-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .amount-option {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .amount-option.active {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+        
+        .calculation-result {
+            background: rgba(67, 97, 238, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .calculation-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 5px 0;
+        }
+        
+        .wallet-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .wallet-option {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .wallet-option.active {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+        
+        .wallet-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .wallet-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .account-status {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            background: var(--surface);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        
+        .status-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .badge-verified {
+            background: rgba(76, 201, 240, 0.2);
+            color: var(--success);
+        }
+        
+        .badge-unverified {
+            background: rgba(247, 37, 133, 0.2);
+            color: var(--warning);
+        }
+        
+        .home-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .home-action {
+            background: var(--surface);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .home-action:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .action-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .action-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .action-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        
+        .payment-number {
+            background: rgba(67, 97, 238, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+        }
+        
+        .number-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .number-copy {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .global-notification {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px;
+            z-index: 2000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .global-notification-message {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .close-notification {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .contact-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .contact-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: var(--surface);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .whatsapp-contact {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        
+        .telegram-contact {
+            background: linear-gradient(135deg, #0088CC, #006699);
+        }
+        
+        .messenger-contact {
+            background: linear-gradient(135deg, #1877F2, #0A5BC4);
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .contact-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .sell-notice {
+            background: rgba(67, 97, 238, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="global-notification hidden" id="global-notification">
+        <div class="global-notification-message" id="global-notification-message"></div>
+        <button class="close-notification" id="close-global-notification">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <div class="container">
+        <div id="loading-view" class="view active">
+            <div class="card" style="text-align: center; padding: 40px 20px;">
+                <div class="app-title" style="justify-content: center; margin-bottom: 20px;">
+                    <i class="fas fa-users"></i>
+                    <span>Teamify Global</span>
+                </div>
+                <p>লোড হচ্ছে...</p>
+            </div>
+        </div>
+
+        <div id="login-view" class="view">
+            <div class="card">
+                <div class="app-title" style="justify-content: center; margin-bottom: 30px;">
+                    <i class="fas fa-users"></i>
+                    <span>Teamify Global</span>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label class="form-label" for="login-email">ইমেইল</label>
+                        <input type="email" id="login-email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="login-password">পাসওয়ার্ড</label>
+                        <input type="password" id="login-password" class="form-input" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> লগইন
+                    </button>
+                </form>
+                <p id="login-error" class="error-message"></p>
+                <p style="text-align: center; margin-top: 20px;">
+                    একাউন্ট নেই? <a href="#" id="goto-register" style="color: var(--primary); text-decoration: none; font-weight: 500;">রেজিস্টার</a>
+                </p>
+            </div>
+        </div>
+
+        <div id="register-view" class="view">
+            <div class="card">
+                <div class="app-title" style="justify-content: center; margin-bottom: 30px;">
+                    <i class="fas fa-users"></i>
+                    <span>Teamify Global</span>
+                </div>
+                <form id="register-form">
+                    <div class="form-group">
+                        <label class="form-label" for="register-name">পুরো নাম</label>
+                        <input type="text" id="register-name" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="register-email">ইমেইল</label>
+                        <input type="email" id="register-email" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="register-password">পাসওয়ার্ড</label>
+                        <input type="password" id="register-password" class="form-input" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-user-plus"></i> রেজিস্টার
+                    </button>
+                </form>
+                <p id="register-error" class="error-message"></p>
+                <p style="text-align: center; margin-top: 20px;">
+                    ইতিমধ্যে একাউন্ট আছে? <a href="#" id="goto-login" style="color: var(--primary); text-decoration: none; font-weight: 500;">লগইন</a>
+                </p>
+            </div>
+        </div>
+
+        <div id="dashboard-view" class="view">
+            <div class="app-header">
+                <button class="menu-btn" id="menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="app-title">
+                    <i class="fas fa-users"></i>
+                    <span>Teamify</span>
+                </div>
+                <div class="user-avatar" id="user-avatar">U</div>
+            </div>
+
+            <div class="account-status" id="account-status">
+                <div class="status-info">
+                    <div class="status-label">অ্যাকাউন্ট স্ট্যাটাস</div>
+                    <div class="status-value" id="account-status-value">লোড হচ্ছে...</div>
+                </div>
+                <div class="status-badge badge-unverified" id="account-status-badge">নন-ভেরিফাইড</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="user-balance">0</div>
+                    <div class="stat-label">ব্যালেন্স</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="referral-count">0</div>
+                    <div class="stat-label">রেফারেল</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="task-count">0</div>
+                    <div class="stat-label">টাস্ক</div>
+                </div>
+            </div>
+
+            <div class="home-actions" id="home-actions">
+                <div class="home-action" id="withdraw-action">
+                    <div class="action-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="action-title">উইথড্র</div>
+                    <div class="action-desc">টাকা উত্তোলন করুন</div>
+                </div>
+                <div class="home-action" id="activate-account-action">
+                    <div class="action-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div class="action-title">অ্যাকাউন্ট একটিভ</div>
+                    <div class="action-desc">অ্যাকাউন্ট ভেরিফাই করুন</div>
+                </div>
+            </div>
+
+            <div id="home-content" class="tab-content active">
+                <div class="card">
+                    <h2 class="section-title">
+                        <i class="fas fa-chart-line"></i>
+                        <span>আপনার আয়ের সারাংশ</span>
+                    </h2>
+                    
+                    <div class="home-stats">
+                        <div class="home-stat">
+                            <div class="home-stat-value" id="home-video-earnings">0</div>
+                            <div class="home-stat-label">ভিডিও আয়</div>
+                        </div>
+                        <div class="home-stat">
+                            <div class="home-stat-value" id="home-task-earnings">0</div>
+                            <div class="home-stat-label">টাস্ক আয়</div>
+                        </div>
+                        <div class="home-stat">
+                            <div class="home-stat-value" id="home-referral-earnings">0</div>
+                            <div class="home-stat-label">রেফারেল আয়</div>
+                        </div>
+                        <div class="home-stat">
+                            <div class="home-stat-value" id="home-total-earnings">0</div>
+                            <div class="home-stat-label">মোট আয়</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="section-title">
+                        <i class="fas fa-fire"></i>
+                        <span>ট্রেন্ডিং টাস্ক</span>
+                    </h2>
+                    <div class="task-list" id="trending-tasks">
+                        <p>টাস্ক দেখতে উপরের টাস্ক অপশনে ক্লিক করুন</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tasks-content" class="tab-content">
+                <div class="card">
+                    <h2 class="section-title">
+                        <i class="fas fa-tasks"></i>
+                        <span>সকল টাস্ক</span>
+                    </h2>
+                    <div class="task-list" id="all-tasks">
+                        </div>
+                </div>
+            </div>
+
+            <div id="videos-content" class="tab-content">
+                <div class="card">
+                    <h2 class="section-title">
+                        <i class="fas fa-play-circle"></i>
+                        <span>ভিডিও দেখে আয় করুন</span>
+                    </h2>
+                    
+                    <div class="video-stats">
+                        <div class="video-stat">
+                            <div class="video-stat-value" id="videos-watched">0</div>
+                            <div class="video-stat-label">দেখা ভিডিও</div>
+                        </div>
+                        <div class="video-stat">
+                            <div class="video-stat-value" id="video-earnings">0</div>
+                            <div class="video-stat-label">ভিডিও আয়</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-text">
+                        আজকের ভিডিও দেখা: <span id="today-videos">0</span>/<span id="max-videos">500</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="video-progress" style="width: 0%"></div>
+                    </div>
+                    
+                    <div class="video-container" id="video-container">
+                       <p>ভিডিও দেখতে নিচের বাটনে ক্লিক করুন।</p>
+                    </div>
+                    
+                    <div class="video-controls">
+                        <button class="video-btn video-btn-primary" id="watch-video-btn">
+                            <i class="fas fa-play"></i> ভিডিও দেখুন
+                        </button>
+                        <button class="video-btn video-btn-secondary" id="skip-video-btn">
+                            <i class="fas fa-forward"></i> পরবর্তী ভিডিও
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="referral-content" class="tab-content">
+                <div class="card">
+                    <div class="referral-section">
+                        <h2 class="referral-title">বন্ধুদের রেফার করুন</h2>
+                        <p class="referral-desc">আপনার রেফারেল লিঙ্ক শেয়ার করুন এবং প্রতিটি রেফারেল থেকে আয় করুন</p>
+                        
+                        <div class="referral-link-container">
+                            <div class="referral-link" id="referral-link-text">লোড হচ্ছে...</div>
+                            <button class="copy-btn" id="copy-link-btn">
+                                <i class="fas fa-copy"></i> রেফারেল লিঙ্ক কপি করুন
+                            </button>
+                        </div>
+                        
+                        <div class="referral-details">
+                            <div class="referral-detail">
+                                <div class="referral-detail-value" id="total-referrals">0</div>
+                                <div class="referral-detail-label">মোট রেফারেল</div>
+                            </div>
+                            <div class="referral-detail">
+                                <div class="referral-detail-value" id="active-referrals">0</div>
+                                <div class="referral-detail-label">একটিভ রেফারেল</div>
+                            </div>
+                            <div class="referral-detail">
+                                <div class="referral-detail-value" id="inactive-referrals">0</div>
+                                <div class="referral-detail-label">নন-একটিভ রেফারেল</div>
+                            </div>
+                            <div class="referral-detail">
+                                <div class="referral-detail-value" id="referral-income">0</div>
+                                <div class="referral-detail-label">রেফারেল ইনকাম</div>
+                            </div>
+                        </div>
+                        
+                        <div class="big-bonus-info">
+                            <div class="big-bonus-title">বিগ রেফারেল বোনাস!</div>
+                            <div class="big-bonus-desc">
+                                ১০০ জন একটিভ রেফারেল সংগ্রহ করুন এবং ১০০০ টাকা বোনাস পান!
+                            </div>
+                            <div class="progress-text" style="color: white; margin-top: 10px;">
+                                প্রোগ্রেস: <span id="big-bonus-progress">0</span>/100
+                            </div>
+                            <div class="progress-bar" style="background: rgba(255,255,255,0.3);">
+                                <div class="progress-fill" id="big-bonus-bar" style="width: 0%; background: white;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sell-content" class="tab-content">
+                <div class="card">
+                    <h2 class="section-title">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>সোশ্যাল মিডিয়া একাউন্ট সেল করুন</span>
+                    </h2>
+                    <div class="sell-options" id="sell-options">
+                        </div>
+                </div>
+            </div>
+
+            <div id="profile-content" class="tab-content">
+                <div class="card">
+                    <h2 class="section-title">
+                        <i class="fas fa-user"></i>
+                        <span>প্রোফাইল</span>
+                    </h2>
+                    
+                    <div class="profile-info">
+                        <div class="profile-item">
+                            <span class="profile-label">নাম:</span>
+                            <span class="profile-value" id="profile-name">লোড হচ্ছে...</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-label">ইমেইল:</span>
+                            <span class="profile-value" id="profile-email">লোড হচ্ছে...</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-label">ইউজার আইডি:</span>
+                            <span class="profile-value" id="profile-uid">লোড হচ্ছে...</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-label">ব্যালেন্স:</span>
+                            <span class="profile-value" id="profile-balance">0 টাকা</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-label">অ্যাকাউন্ট স্ট্যাটাস:</span>
+                            <span class="profile-value status-unverified" id="profile-status">নন-ভেরিফাইড</span>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <button class="btn btn-primary btn-block" id="view-history-btn">
+                            <i class="fas fa-history"></i> হিস্টোরি দেখুন
+                        </button>
+                        <button class="btn btn-primary" id="edit-profile-btn">
+                            <i class="fas fa-edit"></i> প্রোফাইল এডিট
+                        </button>
+                        <button class="btn" style="background: #f72585; color: white;" id="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> লগ আউট
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="history-content" class="tab-content">
+                <div class="card">
+                    <h2 class="section-title">
+                        <i class="fas fa-history"></i>
+                        <span>হিস্টোরি</span>
+                    </h2>
+                    
+                    <div class="history-list" id="history-list">
+                        <p>কোন হিস্টোরি পাওয়া যায়নি</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="dollar-content" class="tab-content">
+                <div class="card">
+                    <h2 class="section-title">
+                        <i class="fas fa-dollar-sign"></i>
+                        <span>ডলার বাই এন্ড সেল</span>
+                    </h2>
+                    
+                    <div class="dollar-rate">
+                        <div class="rate-label">বর্তমান রেট</div>
+                        <div class="rate-value" id="dollar-rate">1 USD = 120 BDT</div>
+                        <div class="rate-label" id="reverse-rate">1 BDT = 0.0083 USD</div>
+                    </div>
+                    
+                    <div class="task-notice">
+                        <div class="task-notice-title">
+                            <i class="fas fa-info-circle"></i>
+                            <span>গুরুত্বপূর্ণ নোটিশ</span>
+                        </div>
+                        <div class="task-notice-content" id="dollar-notice">
+                            ডলার বাই/সেল সম্পর্কিত নির্দেশিকা লোড হচ্ছে...
+                        </div>
+                    </div>
+                    
+                    <div class="dollar-actions">
+                        <div class="btn btn-primary btn-block" id="buy-dollar-btn">
+                            <i class="fas fa-shopping-cart"></i> ডলার কিনুন
+                        </div>
+                        <div class="btn btn-primary btn-block" id="sell-dollar-btn">
+                            <i class="fas fa-money-bill-wave"></i> ডলার বিক্রি করুন
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-bottom">
+        <div class="nav-item active" data-tab="home-content">
+            <i class="fas fa-home nav-icon"></i>
+            <span>হোম</span>
+        </div>
+        <div class="nav-item" data-tab="videos-content">
+            <i class="fas fa-play-circle nav-icon"></i>
+            <span>ভিডিও</span>
+        </div>
+        <div class="nav-item" data-tab="tasks-content">
+            <i class="fas fa-tasks nav-icon"></i>
+            <span>টাস্ক</span>
+        </div>
+        <div class="nav-item" data-tab="referral-content">
+            <i class="fas fa-user-friends nav-icon"></i>
+            <span>রেফার</span>
+        </div>
+        <div class="nav-item" data-tab="sell-content">
+            <i class="fas fa-shopping-cart nav-icon"></i>
+            <span>সেল</span>
+        </div>
+        <div class="nav-item" data-tab="profile-content">
+            <i class="fas fa-user nav-icon"></i>
+            <span>প্রোফাইল</span>
+        </div>
+    </div>
+
+    <div class="modal" id="menu-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">মেনু</h3>
+                <button class="close-modal" id="close-menu">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="menu-options">
+                <div class="sell-option" data-menu-option="leaderboard">
+                    <div class="sell-icon" style="background: linear-gradient(135deg, #FFD700, #FFA500);">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="sell-info">
+                        <div class="sell-title">লিডারবোর্ড</div>
+                        <div class="sell-desc">টপ আর্নার এবং রেফারেল</div>
+                    </div>
+                </div>
+                <div class="sell-option" data-menu-option="dollar">
+                    <div class="sell-icon" style="background: linear-gradient(135deg, #28a745, #20c997);">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="sell-info">
+                        <div class="sell-title">ডলার বাই/সেল</div>
+                        <div class="sell-desc">ডলার কেনা-বিক্রি করুন</div>
+                    </div>
+                </div>
+                <div class="sell-option" data-menu-option="history">
+                    <div class="sell-icon" style="background: linear-gradient(135deg, #6f42c1, #e83e8c);">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <div class="sell-info">
+                        <div class="sell-title">হিস্টোরি</div>
+                        <div class="sell-desc">সমস্ত লেনদেনের ইতিহাস</div>
+                    </div>
+                </div>
+                <div class="sell-option" id="gmail-sell-option" data-menu-option="gmail">
+                    <div class="sell-icon gmail-icon">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <div class="sell-info">
+                        <div class="sell-title">জিমেইল সেল</div>
+                        <div class="sell-desc">জিমেইল একাউন্ট বিক্রি করুন</div>
+                    </div>
+                </div>
+                <div class="sell-option" id="facebook-sell-option" data-menu-option="facebook">
+                    <div class="sell-icon facebook-icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </div>
+                    <div class="sell-info">
+                        <div class="sell-title">ফেসবুক সেল</div>
+                        <div class="sell-desc">ফেসবুক একাউন্ট বিক্রি করুন</div>
+                    </div>
+                </div>
+                <div class="sell-option" id="instagram-sell-option" data-menu-option="instagram">
+                    <div class="sell-icon instagram-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <div class="sell-info">
+                        <div class="sell-title">ইনস্টাগ্রাম সেল</div>
+                        <div class="sell-desc">ইনস্টাগ্রাম একাউন্ট বিক্রি করুন</div>
+                    </div>
+                </div>
+                <div class="sell-option" id="whatsapp-sell-option" data-menu-option="whatsapp">
+                    <div class="sell-icon whatsapp-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="sell-info">
+                        <div class="sell-title">হোয়াটসঅ্যাপ সেল</div>
+                        <div class="sell-desc">হোয়াটসঅ্যাপ একাউন্ট বিক্রি করুন</div>
+                    </div>
+                </div>
+                <div class="sell-option" id="telegram-sell-option" data-menu-option="telegram">
+                    <div class="sell-icon telegram-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <div class="sell-info">
+                        <div class="sell-title">টেলিগ্রাম সেল</div>
+                        <div class="sell-desc">টেলিগ্রাম একাউন্ট বিক্রি করুন</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="task-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="task-modal-title">টাস্ক কমপ্লিট করুন</h3>
+                <button class="close-modal" id="close-task">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="task-notice">
+                <div class="task-notice-title">
+                    <i class="fas fa-info-circle"></i>
+                    <span>গুরুত্বপূর্ণ নোটিশ</span>
+                </div>
+                <div class="task-notice-content" id="task-notice-content">
+                    টাস্কটি সঠিকভাবে কমপ্লিট করুন এবং বিবরণ দিন।
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="task-description">আপনি কিভাবে টাস্কটি কমপ্লিট করেছেন?</label>
+                <textarea id="task-description" class="form-textarea" rows="4" placeholder="বিস্তারিত বর্ণনা করুন..."></textarea>
+            </div>
+            
+            <button id="submit-task-btn" class="btn btn-primary btn-block">
+                <i class="fas fa-check-circle"></i> টাস্ক সাবমিট করুন
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="sell-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="sell-modal-title">একাউন্ট সেল করুন</h3>
+                <button class="close-modal" id="close-sell">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="task-notice">
+                <div class="task-notice-title">
+                    <i class="fas fa-info-circle"></i>
+                    <span>গুরুত্বপূর্ণ নির্দেশিকা</span>
+                </div>
+                <div class="task-notice-content" id="sell-notice-content">
+                    নির্দেশিকা লোড হচ্ছে...
+                </div>
+            </div>
+            
+            <div id="sell-form-content">
+                </div>
+        </div>
+    </div>
+
+    <div class="modal" id="leaderboard-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">লিডারবোর্ড</h3>
+                <button class="close-modal" id="close-leaderboard">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="leaderboard-tabs">
+                <div class="leaderboard-tab active" data-board="earners">টপ আর্নার</div>
+                <div class="leaderboard-tab" data-board="referrers">টপ রেফারেল</div>
+            </div>
+            
+            <div class="leaderboard" id="earners-board">
+                </div>
+            
+            <div class="leaderboard hidden" id="referrers-board">
+                </div>
+        </div>
+    </div>
+
+    <div class="modal" id="buy-dollar-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">ডলার কিনুন</h3>
+                <button class="close-modal" id="close-buy-dollar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="task-notice">
+                <div class="task-notice-title">
+                    <i class="fas fa-info-circle"></i>
+                    <span>গুরুত্বপূর্ণ নির্দেশিকা</span>
+                </div>
+                <div class="task-notice-content" id="buy-dollar-notice">
+                    ডলার কেনার নির্দেশিকা লোড হচ্ছে...
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">ডলারের পরিমাণ নির্বাচন করুন</label>
+                <div class="amount-options" id="dollar-amounts">
+                    <div class="amount-option" data-amount="5">5 USD</div>
+                    <div class="amount-option" data-amount="10">10 USD</div>
+                    <div class="amount-option" data-amount="20">20 USD</div>
+                    <div class="amount-option" data-amount="50">50 USD</div>
+                    <div class="amount-option" data-amount="100">100 USD</div>
+                    <div class="amount-option" data-amount="custom">কাস্টম</div>
+                </div>
+                <input type="number" id="custom-amount" class="form-input hidden" placeholder="কাস্টম পরিমাণ লিখুন">
+            </div>
+            
+            <div class="calculation-result">
+                <div>আপনি দিতে হবে:</div>
+                <div class="calculation-amount" id="buy-calculation">0 BDT</div>
+                <div>পরিষেবা ফি সহ</div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">পেমেন্ট মেথড নির্বাচন করুন</label>
+                <div class="payment-methods">
+                    <div class="payment-method" data-method="bkash">
+                        <div class="payment-icon" style="color: #e2136e;">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="payment-label">বিকাশ</div>
+                    </div>
+                    <div class="payment-method" data-method="nagad">
+                        <div class="payment-icon" style="color: #f8a51c;">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="payment-label">নগদ</div>
+                    </div>
+                    <div class="payment-method" data-method="rocket">
+                        <div class="payment-icon" style="color: #5d2d91;">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="payment-label">রকেট</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="payment-number hidden" id="payment-number-container">
+                <div class="payment-label" id="payment-method-name">বিকাশ</div>
+                <div class="number-value" id="payment-number">01728932957</div>
+                <div class="number-copy">
+                    <button class="copy-btn" id="copy-payment-number">
+                        <i class="fas fa-copy"></i> কপি করুন
+                    </button>
+                </div>
+                <div style="margin-top: 10px; font-size: 0.9rem; color: var(--text-secondary);">
+                    এই নাম্বারে <span id="payment-amount">0</span> টাকা সেন্ড মানি করুন
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">ওয়ালেট নির্বাচন করুন</label>
+                <div class="wallet-options">
+                    <div class="wallet-option" data-wallet="binance">
+                        <div class="wallet-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="wallet-label">বাইন্যান্স</div>
+                    </div>
+                    <div class="wallet-option" data-wallet="trust">
+                        <div class="wallet-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="wallet-label">ট্রাস্ট ওয়ালেট</div>
+                    </div>
+                    <div class="wallet-option" data-wallet="payoneer">
+                        <div class="wallet-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="wallet-label">পেয়োনিয়ার</div>
+                    </div>
+                    <div class="wallet-option" data-wallet="payeer">
+                        <div class="wallet-icon">
+                            <i class="fas fa-money-check"></i>
+                        </div>
+                        <div class="wallet-label">পেয়ার</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="wallet-name">ওয়ালেটের নাম</label>
+                <input type="text" id="wallet-name" class="form-input" placeholder="ওয়ালেটের নাম লিখুন">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="wallet-address">ওয়ালেট এড্রেস</label>
+                <input type="text" id="wallet-address" class="form-input" placeholder="ওয়ালেট এড্রেস লিখুন">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="sender-number">আপনার নাম্বার</label>
+                <input type="text" id="sender-number" class="form-input" placeholder="যে নাম্বার থেকে টাকা পাঠাবেন">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="transaction-id">ট্রানজেকশন আইডি</label>
+                <input type="text" id="transaction-id" class="form-input" placeholder="ট্রানজেকশন আইডি লিখুন">
+            </div>
+            
+            <button id="submit-buy-dollar" class="btn btn-primary btn-block">
+                <i class="fas fa-check-circle"></i> সাবমিট করুন
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="sell-dollar-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">ডলার বিক্রি করুন</h3>
+                <button class="close-modal" id="close-sell-dollar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="task-notice">
+                <div class="task-notice-title">
+                    <i class="fas fa-info-circle"></i>
+                    <span>গুরুত্বপূর্ণ নির্দেশিকা</span>
+                </div>
+                <div class="task-notice-content" id="sell-dollar-notice">
+                    ডলার বিক্রির নির্দেশিকা লোড হচ্ছে...
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">ডলারের পরিমাণ নির্বাচন করুন</label>
+                <div class="amount-options" id="sell-dollar-amounts">
+                    <div class="amount-option" data-amount="5">5 USD</div>
+                    <div class="amount-option" data-amount="10">10 USD</div>
+                    <div class="amount-option" data-amount="20">20 USD</div>
+                    <div class="amount-option" data-amount="50">50 USD</div>
+                    <div class="amount-option" data-amount="100">100 USD</div>
+                    <div class="amount-option" data-amount="custom">কাস্টম</div>
+                </div>
+                <input type="number" id="custom-sell-amount" class="form-input hidden" placeholder="কাস্টম পরিমাণ লিখুন">
+            </div>
+            
+            <div class="calculation-result">
+                <div>আপনি পাবেন:</div>
+                <div class="calculation-amount" id="sell-calculation">0 BDT</div>
+                <div>পরিষেবা ফি বাদে</div>
+            </div>
+            
+            <div class="payment-number">
+                <div class="payment-label">ডলার পাঠানোর এড্রেস</div>
+                <div class="number-value" id="dollar-address">0x742d35Cc6634C0532925a3b8D</div>
+                <div class="number-copy">
+                    <button class="copy-btn" id="copy-dollar-address">
+                        <i class="fas fa-copy"></i> কপি করুন
+                    </button>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">টাকা নেওয়ার মাধ্যম নির্বাচন করুন</label>
+                <div class="payment-methods">
+                    <div class="payment-method" data-method="bkash">
+                        <div class="payment-icon" style="color: #e2136e;">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="payment-label">বিকাশ</div>
+                    </div>
+                    <div class="payment-method" data-method="nagad">
+                        <div class="payment-icon" style="color: #f8a51c;">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="payment-label">নগদ</div>
+                    </div>
+                    <div class="payment-method" data-method="rocket">
+                        <div class="payment-icon" style="color: #5d2d91;">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="payment-label">রকেট</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="receiver-number">আপনার নাম্বার</label>
+                <input type="text" id="receiver-number" class="form-input" placeholder="যে নাম্বারে টাকা নিবেন">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="dollar-transaction-id">ট্রানজেকশন আইডি</label>
+                <input type="text" id="dollar-transaction-id" class="form-input" placeholder="ডলার পাঠানোর ট্রানজেকশন আইডি">
+            </div>
+            
+            <button id="submit-sell-dollar" class="btn btn-primary btn-block">
+                <i class="fas fa-check-circle"></i> সাবমিট করুন
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="activate-account-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">অ্যাকাউন্ট একটিভ করুন</h3>
+                <button class="close-modal" id="close-activate-account">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="task-notice">
+                <div class="task-notice-title">
+                    <i class="fas fa-info-circle"></i>
+                    <span>গুরুত্বপূর্ণ নোটিশ</span>
+                </div>
+                <div class="task-notice-content" id="activate-account-notice">
+                    অ্যাকাউন্ট একটিভেশন ফি: ৫০ টাকা। একবার একটিভ হলে আর একটিভ করতে হবে না। ভুল তথ্য দিলে অ্যাকাউন্ট ব্যান হতে পারে।
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">পেমেন্ট মেথড নির্বাচন করুন</label>
+                <div class="payment-methods">
+                    <div class="payment-method" data-method="bkash">
+                        <div class="payment-icon" style="color: #e2136e;">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="payment-label">বিকাশ</div>
+                    </div>
+                    <div class="payment-method" data-method="nagad">
+                        <div class="payment-icon" style="color: #f8a51c;">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="payment-label">নগদ</div>
+                    </div>
+                    <div class="payment-method" data-method="rocket">
+                        <div class="payment-icon" style="color: #5d2d91;">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="payment-label">রকেট</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="payment-number hidden" id="activate-payment-number-container">
+                <div class="payment-label" id="activate-payment-method-name">বিকাশ</div>
+                <div class="number-value" id="activate-payment-number">01728932957</div>
+                <div class="number-copy">
+                    <button class="copy-btn" id="copy-activate-payment-number">
+                        <i class="fas fa-copy"></i> কপি করুন
+                    </button>
+                </div>
+                <div style="margin-top: 10px; font-size: 0.9rem; color: var(--text-secondary);">
+                    এই নাম্বারে ৫০ টাকা সেন্ড মানি করুন
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="activate-sender-number">আপনার নাম্বার</label>
+                <input type="text" id="activate-sender-number" class="form-input" placeholder="যে নাম্বার থেকে টাকা পাঠাবেন">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="activate-transaction-id">ট্রানজেকশন আইডি</label>
+                <input type="text" id="activate-transaction-id" class="form-input" placeholder="ট্রানজেকশন আইডি লিখুন">
+            </div>
+            
+            <button id="submit-activate-account" class="btn btn-primary btn-block">
+                <i class="fas fa-check-circle"></i> সাবমিট করুন
+            </button>
+        </div>
+    </div>
+
+    <div class="modal" id="withdraw-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">টাকা উত্তোলন</h3>
+                <button class="close-modal" id="close-withdraw">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="task-notice">
+                <div class="task-notice-title">
+                    <i class="fas fa-info-circle"></i>
+                    <span>গুরুত্বপূর্ণ নোটিশ</span>
+                </div>
+                <div class="task-notice-content" id="withdraw-notice">
+                    সর্বনিম্ন উত্তোলনযোগ্য পরিমাণ: ১০০ টাকা। উত্তোলন প্রক্রিয়া সম্পন্ন হতে ২৪-৪৮ ঘন্টা সময় লাগতে পারে।
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="withdraw-amount">উত্তোলন পরিমাণ</label>
+                <input type="number" id="withdraw-amount" class="form-input" placeholder="টাকার পরিমাণ লিখুন">
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px;">
+                    আপনার ব্যালেন্স: <span id="withdraw-balance">0</span> টাকা
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">পেমেন্ট মেথড নির্বাচন করুন</label>
+                <div class="payment-methods">
+                    <div class="payment-method" data-method="bkash">
+                        <div class="payment-icon" style="color: #e2136e;">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="payment-label">বিকাশ</div>
+                    </div>
+                    <div class="payment-method" data-method="nagad">
+                        <div class="payment-icon" style="color: #f8a51c;">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="payment-label">নগদ</div>
+                    </div>
+                    <div class="payment-method" data-method="rocket">
+                        <div class="payment-icon" style="color: #5d2d91;">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="payment-label">রকেট</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="withdraw-number">আপনার নাম্বার</label>
+                <input type="text" id="withdraw-number" class="form-input" placeholder="যে নাম্বারে টাকা নিবেন">
+            </div>
+            
+            <button id="submit-withdraw" class="btn btn-primary btn-block">
+                <i class="fas fa-check-circle"></i> উত্তোলন রিকোয়েস্ট করুন
+            </button>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle notification-icon"></i>
+        <div class="notification-message" id="notification-message">অপারেশন সফল!</div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-storage.js"></script>
+
+    <script>
+        // Firebase কনফিগারেশন
+        const firebaseConfig = {
+            apiKey: "AIzaSyCMs7d34M5DBiq4pNixmAExrrltrRW_uK4",
+            authDomain: "website-37034.firebaseapp.com",
+            databaseURL: "https://website-37034-default-rtdb.firebaseio.com",
+            projectId: "website-37034",
+            storageBucket: "website-37034.appspot.com",
+            messagingSenderId: "1049273022781",
+            appId: "1:1049273022781:web:b88f048b080f40cca2ad54",
+            measurementId: "G-GYVZCC94P3"
+        };
+
+        // Firebase ইনিশিয়ালাইজ
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.database();
+        const storage = firebase.storage();
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM এলিমেন্টস
+            const views = document.querySelectorAll('.view');
+            const navItems = document.querySelectorAll('.nav-item');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const modals = document.querySelectorAll('.modal');
+            const menuBtn = document.getElementById('menu-btn');
+            const menuModal = document.getElementById('menu-modal');
+            const closeMenu = document.getElementById('close-menu');
+            const closeTask = document.getElementById('close-task');
+            const closeSell = document.getElementById('close-sell');
+            const closeLeaderboard = document.getElementById('close-leaderboard');
+            const closeBuyDollar = document.getElementById('close-buy-dollar');
+            const closeSellDollar = document.getElementById('close-sell-dollar');
+            const closeActivateAccount = document.getElementById('close-activate-account');
+            const closeWithdraw = document.getElementById('close-withdraw');
+            const taskModal = document.getElementById('task-modal');
+            const sellModal = document.getElementById('sell-modal');
+            const leaderboardModal = document.getElementById('leaderboard-modal');
+            const buyDollarModal = document.getElementById('buy-dollar-modal');
+            const sellDollarModal = document.getElementById('sell-dollar-modal');
+            const activateAccountModal = document.getElementById('activate-account-modal');
+            const withdrawModal = document.getElementById('withdraw-modal');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+            const gotoRegister = document.getElementById('goto-register');
+            const gotoLogin = document.getElementById('goto-login');
+            const copyBtn = document.getElementById('copy-link-btn');
+            const submitTaskBtn = document.getElementById('submit-task-btn');
+            const leaderboardTabs = document.querySelectorAll('.leaderboard-tab');
+            const menuOptions = document.querySelectorAll('.menu-options .sell-option');
+            const watchVideoBtn = document.getElementById('watch-video-btn');
+            const skipVideoBtn = document.getElementById('skip-video-btn');
+            const videoContainer = document.getElementById('video-container');
+            const withdrawAction = document.getElementById('withdraw-action');
+            const activateAccountAction = document.getElementById('activate-account-action');
+            const viewHistoryBtn = document.getElementById('view-history-btn');
+            const logoutBtn = document.getElementById('logout-btn');
+            const buyDollarBtn = document.getElementById('buy-dollar-btn');
+            const sellDollarBtn = document.getElementById('sell-dollar-btn');
+            const submitBuyDollar = document.getElementById('submit-buy-dollar');
+            const submitSellDollar = document.getElementById('submit-sell-dollar');
+            const submitActivateAccount = document.getElementById('submit-activate-account');
+            const submitWithdraw = document.getElementById('submit-withdraw');
+            const globalNotification = document.getElementById('global-notification');
+            const globalNotificationMessage = document.getElementById('global-notification-message');
+            const closeGlobalNotification = document.getElementById('close-global-notification');
+            
+            let currentUser = null;
+            let currentTaskId = null;
+            let currentSellType = null;
+            let videosWatchedToday = 0;
+            let maxVideosPerDay = 500;
+            let videoReward = 1; // প্রতি ভিডিওতে ১ টাকা
+            let dollarRate = 120; // ডলার রেট
+            let dollarFee = 5; // ডলার কেনার ফি
+            let accountActivationFee = 50; // অ্যাকাউন্ট একটিভেশন ফি
+
+            // ভিউ শো ফাংশন
+            function showView(viewId) {
+                views.forEach(view => view.classList.remove('active'));
+                document.getElementById(viewId).classList.add('active');
+            }
+
+            // ট্যাব শো ফাংশন
+            function showTab(tabId) {
+                tabContents.forEach(tab => tab.classList.remove('active'));
+                document.getElementById(tabId).classList.add('active');
+                
+                navItems.forEach(item => {
+                    item.classList.toggle('active', item.getAttribute('data-tab') === tabId);
+                });
+                
+                if (tabId === 'videos-content') {
+                    loadVideoStats();
+                } else if (tabId === 'history-content') {
+                    loadHistory();
+                } else if (tabId === 'dollar-content') {
+                    loadDollarInfo();
+                } else if (tabId === 'referral-content') {
+                    updateReferralStats(currentUser.uid);
+                }
+            }
+
+            // মডাল শো ফাংশন
+            function showModal(modalId) {
+                document.getElementById(modalId).classList.add('active');
+            }
+
+            // মডাল হাইড ফাংশন
+            function hideModals() {
+                modals.forEach(modal => modal.classList.remove('active'));
+            }
+
+            // নোটিফিকেশন শো ফাংশন
+            function showNotification(message, type = 'success') {
+                const notification = document.getElementById('notification');
+                const notificationMessage = document.getElementById('notification-message');
+                const icon = notification.querySelector('.notification-icon');
+                
+                notificationMessage.textContent = message;
+                notification.className = `notification ${type}`;
+                
+                icon.className = (type === 'success') ? 
+                    'fas fa-check-circle notification-icon' : 
+                    'fas fa-exclamation-circle notification-icon';
+                
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+
+            // গ্লোবাল নোটিফিকেশন শো ফাংশন
+            function showGlobalNotification(message) {
+                globalNotificationMessage.textContent = message;
+                globalNotification.classList.remove('hidden');
+            }
+
+            // নেভিগেশন ইভেন্ট লিসেনার
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const tabId = item.getAttribute('data-tab');
+                    showTab(tabId);
+                });
+            });
+
+            // মেনু বাটন ইভেন্ট
+            menuBtn.addEventListener('click', () => showModal('menu-modal'));
+
+            // মডাল ক্লোজ ইভেন্ট
+            [closeMenu, closeTask, closeSell, closeLeaderboard, closeBuyDollar, closeSellDollar, closeActivateAccount, closeWithdraw].forEach(btn => {
+                btn.addEventListener('click', hideModals);
+            });
+            
+            // গ্লোবাল নোটিফিকেশন ক্লোজ
+            closeGlobalNotification.addEventListener('click', () => {
+                globalNotification.classList.add('hidden');
+            });
+            
+            // মেনু অপশন ইভেন্ট
+            menuOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    const menuOptionType = option.getAttribute('data-menu-option');
+                    hideModals(); // মেনু বন্ধ করুন
+                    
+                    if (menuOptionType === 'leaderboard') {
+                        loadLeaderboard();
+                        showModal('leaderboard-modal');
+                    } else if (menuOptionType === 'dollar') {
+                        showTab('dollar-content');
+                    } else if (menuOptionType === 'history') {
+                        showTab('history-content');
+                    } else {
+                        openSellModal(menuOptionType);
+                    }
+                });
+            });
+
+            // লিডারবোর্ড ট্যাব ইভেন্ট
+            leaderboardTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const board = tab.getAttribute('data-board');
+                    leaderboardTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    
+                    document.getElementById('earners-board').classList.toggle('hidden', board !== 'earners');
+                    document.getElementById('referrers-board').classList.toggle('hidden', board !== 'referrers');
+                });
+            });
+
+            // Firebase অথেন্টিকেশন স্টেট লিসেনার
+            auth.onAuthStateChanged(user => {
+                if (user) {
+                    currentUser = user;
+                    loadDashboard(user.uid);
+                    checkGlobalNotifications(user.uid);
+                } else {
+                    showView('login-view');
+                }
+            });
+            
+            // উইথড্র মডালের পেমেন্ট মেথডগুলোর জন্য ইভেন্ট লিসেনার যুক্ত করা
+            document.querySelectorAll('#withdraw-modal .payment-method').forEach(method => {
+                method.addEventListener('click', function() {
+                    // প্রথমে সব মেথড থেকে 'active' ক্লাস সরিয়ে দেওয়া
+                    document.querySelectorAll('#withdraw-modal .payment-method').forEach(m => m.classList.remove('active'));
+                    // তারপর যেটাতে ক্লিক করা হয়েছে, সেটাতে 'active' ক্লাস যুক্ত করা
+                    this.classList.add('active');
+                });
+            });
+
+            // গ্লোবাল নোটিফিকেশন চেক
+            function checkGlobalNotifications(userId) {
+                db.ref('globalNotifications').orderByChild('timestamp').once('value').then(snapshot => {
+                    const notifications = snapshot.val();
+                    if (notifications) {
+                        const now = Date.now();
+                        Object.values(notifications).forEach(notification => {
+                            // শুধুমাত্র সক্রিয় নোটিফিকেশন দেখাও
+                            if (notification.active && 
+                                (!notification.expiresAt || notification.expiresAt > now)) {
+                                
+                                // যদি নির্দিষ্ট ইউজারের জন্য হয়
+                                if (notification.target === 'specific' && notification.userId === userId) {
+                                    showGlobalNotification(notification.message);
+                                } 
+                                // যদি সব ইউজারের জন্য হয়
+                                else if (notification.target === 'all') {
+                                    showGlobalNotification(notification.message);
+                                }
+                            }
+                        });
+                    }
+                });
+            }
+
+            // লগইন/রেজিস্টার ফর্ম হ্যান্ডলার - UPDATED
+            function handleAuthForm(form, authFunction) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const email = form.querySelector('input[type="email"]').value;
+                    const password = form.querySelector('input[type="password"]').value;
+                    const name = form.querySelector('input[type="text"]') ? form.querySelector('input[type="text"]').value : null;
+                    const errorEl = form.nextElementSibling;
+                    errorEl.textContent = '';
+                    
+                    try {
+                        if (name !== null) { // রেজিস্টার
+                            const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                            const newUser = userCredential.user;
+                            const uniqueId = Math.floor(1000000000 + Math.random() * 9000000000); // 10-digit UID
+                            const referrerId = new URLSearchParams(window.location.search).get('ref');
+
+                            await db.ref('users/' + newUser.uid).set({
+                                name: name, 
+                                email: email, 
+                                balance: 0, 
+                                referrals: 0,
+                                completedTasks: 0, 
+                                videosWatched: 0, 
+                                videoEarnings: 0,
+                                referredBy: referrerId || null, 
+                                uid: newUser.uid,
+                                uniqueId: uniqueId, 
+                                createdAt: Date.now(),
+                                accountActive: false, // নতুন ইউজারের অ্যাকাউন্ট একটিভ নয়
+                                referralEarnings: 0, // নতুন ফিল্ড
+                                bigBonusGiven: false // বিগ বোনাস দেওয়া হয়েছে কিনা
+                            });
+
+                            // রেফারেল থাকলে শুধুমাত্র রেফারেল কাউন্ট আপডেট করুন, বোনাস এখনই নয়
+                            if (referrerId) {
+                                const referrerRef = db.ref('users/' + referrerId);
+                                referrerRef.transaction(data => {
+                                    if (data) {
+                                        data.referrals = (data.referrals || 0) + 1;
+                                    }
+                                    return data;
+                                });
+                            }
+                            showNotification('রেজিস্ট্রেশন সফল!', 'success');
+                        } else { // লগইন
+                            await auth.signInWithEmailAndPassword(email, password);
+                        }
+                    } catch (error) {
+                        errorEl.textContent = error.message;
+                    }
+                });
+            }
+
+            handleAuthForm(loginForm);
+            handleAuthForm(registerForm);
+
+            // রেজিস্টার/লগইন লিঙ্ক
+            gotoRegister.addEventListener('click', (e) => { e.preventDefault(); showView('register-view'); });
+            gotoLogin.addEventListener('click', (e) => { e.preventDefault(); showView('login-view'); });
+
+            // রেফারেল লিঙ্ক কপি
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(document.getElementById('referral-link-text').textContent)
+                    .then(() => showNotification('রেফারেল লিঙ্ক কপি করা হয়েছে!', 'success'))
+                    .catch(() => showNotification('কপি করতে ব্যর্থ!', 'error'));
+            });
+
+            // ভিডিও দেখুন বাটন ইভেন্ট
+            watchVideoBtn.addEventListener('click', playVideo);
+
+            // ভিডিও স্কিপ বাটন ইভেন্ট
+            skipVideoBtn.addEventListener('click', skipVideo);
+
+            // উইথড্র অ্যাকশন
+            withdrawAction.addEventListener('click', () => {
+                if (!currentUser) return;
+                
+                // অ্যাকাউন্ট একটিভ কিনা চেক
+                db.ref('users/' + currentUser.uid).once('value').then(snapshot => {
+                    const userData = snapshot.val();
+                    if (userData && userData.accountActive) {
+                        document.getElementById('withdraw-balance').textContent = userData.balance || 0;
+                        showModal('withdraw-modal');
+                    } else {
+                        showNotification('অ্যাকাউন্ট একটিভ না হলে উত্তোলন করা যাবে না!', 'error');
+                    }
+                });
+            });
+
+            // অ্যাকাউন্ট একটিভেশন অ্যাকশন
+            activateAccountAction.addEventListener('click', () => {
+                if (!currentUser) return;
+                
+                // অ্যাকাউন্ট ইতিমধ্যে একটিভ কিনা চেক
+                db.ref('users/' + currentUser.uid).once('value').then(snapshot => {
+                    const userData = snapshot.val();
+                    if (userData && userData.accountActive) {
+                        showNotification('আপনার অ্যাকাউন্ট ইতিমধ্যে একটিভ!', 'success');
+                    } else {
+                        setupActivateAccountModal();
+                        showModal('activate-account-modal');
+                    }
+                });
+            });
+
+            // হিস্টোরি দেখুন বাটন
+            viewHistoryBtn.addEventListener('click', () => {
+                showTab('history-content');
+            });
+
+            // লগ আউট বাটন
+            logoutBtn.addEventListener('click', () => {
+                auth.signOut().then(() => {
+                    showNotification('সফলভাবে লগ আউট হয়েছে!', 'success');
+                });
+            });
+
+            // ডলার কিনুন বাটন
+            buyDollarBtn.addEventListener('click', () => {
+                if (!currentUser) return;
+                
+                // অ্যাকাউন্ট একটিভ কিনা চেক
+                db.ref('users/' + currentUser.uid).once('value').then(snapshot => {
+                    const userData = snapshot.val();
+                    if (userData && userData.accountActive) {
+                        setupBuyDollarModal();
+                        showModal('buy-dollar-modal');
+                    } else {
+                        showNotification('অ্যাকাউন্ট একটিভ না হলে ডলার কেনা যাবে না!', 'error');
+                    }
+                });
+            });
+
+            // ডলার বিক্রি করুন বাটন
+            sellDollarBtn.addEventListener('click', () => {
+                if (!currentUser) return;
+                
+                // অ্যাকাউন্ট একটিভ কিনা চেক
+                db.ref('users/' + currentUser.uid).once('value').then(snapshot => {
+                    const userData = snapshot.val();
+                    if (userData && userData.accountActive) {
+                        setupSellDollarModal();
+                        showModal('sell-dollar-modal');
+                    } else {
+                        showNotification('অ্যাকাউন্ট একটিভ না হলে ডলার বিক্রি করা যাবে না!', 'error');
+                    }
+                });
+            });
+
+            // ডলার কিনুন সাবমিট
+            submitBuyDollar.addEventListener('click', submitBuyDollarRequest);
+
+            // ডলার বিক্রি করুন সাবমিট
+            submitSellDollar.addEventListener('click', submitSellDollarRequest);
+
+            // অ্যাকাউন্ট একটিভেশন সাবমিট - UPDATED
+            function submitActivateAccountRequest() {
+                const paymentMethod = document.querySelector('#activate-account-modal .payment-method.active');
+                if (!paymentMethod) {
+                    return showNotification('দয়া করে পেমেন্ট মেথড নির্বাচন করুন', 'error');
+                }
+                
+                const senderNumber = document.getElementById('activate-sender-number').value;
+                if (!senderNumber) {
+                    return showNotification('দয়া করে আপনার নাম্বার লিখুন', 'error');
+                }
+                
+                const transactionId = document.getElementById('activate-transaction-id').value;
+                if (!transactionId) {
+                    return showNotification('দয়া করে ট্রানজেকশন আইডি লিখুন', 'error');
+                }
+                
+                db.ref('accountActivationRequests').push().set({
+                    userId: currentUser.uid,
+                    paymentMethod: paymentMethod.getAttribute('data-method'),
+                    senderNumber: senderNumber,
+                    transactionId: transactionId,
+                    status: 'pending',
+                    timestamp: Date.now()
+                }).then(() => {
+                    // অ্যাকাউন্ট একটিভ করুন
+                    db.ref('users/' + currentUser.uid).update({
+                        accountActive: true
+                    }).then(() => {
+                        // অ্যাকাউন্ট একটিভ হলে রেফারেল বোনাস চেক করুন
+                        db.ref('users/' + currentUser.uid).once('value').then(snapshot => {
+                            const userData = snapshot.val();
+                            if (userData && userData.referredBy) {
+                                const referrerId = userData.referredBy;
+                                const bonusAmount = 10; // প্রতি রেফারেলের জন্য ১০ টাকা
+                                
+                                // রেফারারের ব্যালেন্স আপডেট করুন
+                                db.ref('users/' + referrerId).transaction(data => {
+                                    if (data) {
+                                        data.balance = (data.balance || 0) + bonusAmount;
+                                        data.referralEarnings = (data.referralEarnings || 0) + bonusAmount;
+                                    }
+                                    return data;
+                                }).then(() => {
+                                    // রেফারারের স্ট্যাটস আপডেট করুন
+                                    updateReferralStats(referrerId);
+                                });
+                            }
+                        });
+                        
+                        showNotification('অ্যাকাউন্ট একটিভেশন রিকোয়েস্ট সাবমিট করা হয়েছে!', 'success');
+                        hideModals();
+                    });
+                }).catch(error => {
+                    showNotification('রিকোয়েস্ট সাবমিট করতে সমস্যা: ' + error.message, 'error');
+                });
+            }
+
+            // উত্তোলন সাবমিট - UPDATED
+            function submitWithdrawRequest() {
+                const amount = parseInt(document.getElementById('withdraw-amount').value) || 0;
+                
+                if (amount < 100) {
+                    return showNotification('সর্বনিম্ন উত্তোলনযোগ্য পরিমাণ ১০০ টাকা', 'error');
+                }
+                
+                // ব্যালেন্স চেক
+                db.ref('users/' + currentUser.uid).once('value').then(snapshot => {
+                    const userData = snapshot.val();
+                    if (!userData || (userData.balance || 0) < amount) {
+                        return showNotification('আপনার ব্যালেন্স পর্যাপ্ত নয়', 'error');
+                    }
+                    
+                    const paymentMethod = document.querySelector('#withdraw-modal .payment-method.active');
+                    if (!paymentMethod) {
+                        return showNotification('দয়া করে পেমেন্ট মেথড নির্বাচন করুন', 'error');
+                    }
+                    
+                    const receiverNumber = document.getElementById('withdraw-number').value;
+                    if (!receiverNumber) {
+                        return showNotification('দয়া করে আপনার নাম্বার লিখুন', 'error');
+                    }
+                    
+                    // উত্তোলনের সাথে সাথে ব্যালেন্স থেকে টাকা কেটে নিন
+                    db.ref('users/' + currentUser.uid).transaction(data => {
+                        if (data) {
+                            data.balance = (data.balance || 0) - amount;
+                        }
+                        return data;
+                    }).then(() => {
+                        // উত্তোলন রিকোয়েস্ট সাবমিট করুন
+                        return db.ref('withdrawRequests').push().set({
+                            userId: currentUser.uid,
+                            amount: amount,
+                            paymentMethod: paymentMethod.getAttribute('data-method'),
+                            receiverNumber: receiverNumber,
+                            status: 'pending',
+                            timestamp: Date.now()
+                        });
+                    }).then(() => {
+                        showNotification('উত্তোলন রিকোয়েস্ট সাবমিট করা হয়েছে! ব্যালেন্স থেকে টাকা কেটে নেওয়া হয়েছে।', 'success');
+                        hideModals();
+                    }).catch(error => {
+                        showNotification('রিকোয়েস্ট সাবমিট করতে সমস্যা: ' + error.message, 'error');
+                    });
+                });
+            }
+
+            // ড্যাশবোর্ড লোড - UPDATED
+            function loadDashboard(uid) {
+                db.ref('users/' + uid).on('value', (snapshot) => {
+                    const userData = snapshot.val();
+                    if (userData) {
+                        document.getElementById('user-avatar').textContent = userData.name ? userData.name.charAt(0).toUpperCase() : 'U';
+                        document.getElementById('user-balance').textContent = userData.balance || 0;
+                        document.getElementById('referral-count').textContent = userData.referrals || 0;
+                        document.getElementById('task-count').textContent = userData.completedTasks || 0;
+                        
+                        // প্রোফাইল তথ্য আপডেট
+                        document.getElementById('profile-name').textContent = userData.name || 'নাম নেই';
+                        document.getElementById('profile-email').textContent = userData.email || 'ইমেইল নেই';
+                        document.getElementById('profile-uid').textContent = userData.uniqueId || 'লোড হচ্ছে...';
+                        document.getElementById('profile-balance').textContent = (userData.balance || 0) + ' টাকা';
+                        
+                        // অ্যাকাউন্ট স্ট্যাটাস আপডেট
+                        const isActive = userData.accountActive || false;
+                        document.getElementById('account-status-value').textContent = isActive ? 'ভেরিফাইড' : 'নন-ভেরিফাইড';
+                        document.getElementById('profile-status').textContent = isActive ? 'ভেরিফাইড' : 'নন-ভেরিফাইড';
+                        document.getElementById('profile-status').className = isActive ? 'profile-value status-verified' : 'profile-value status-unverified';
+                        
+                        const statusBadge = document.getElementById('account-status-badge');
+                        statusBadge.textContent = isActive ? 'ভেরিফাইড' : 'নন-ভেরিফাইড';
+                        statusBadge.className = isActive ? 'status-badge badge-verified' : 'status-badge badge-unverified';
+                        
+                        // হোমপেজের আয়ের সারাংশ আপডেট
+                        document.getElementById('home-video-earnings').textContent = userData.videoEarnings || 0;
+                        document.getElementById('home-task-earnings').textContent = userData.taskEarnings || 0;
+                        document.getElementById('home-referral-earnings').textContent = userData.referralEarnings || 0;
+                        document.getElementById('home-total-earnings').textContent = userData.balance || 0;
+                        
+                        const siteURL = window.location.origin + window.location.pathname;
+                        document.getElementById('referral-link-text').textContent = `${siteURL}?ref=${uid}`;
+                        
+                        // রেফারেল স্ট্যাটিসটিক্স আপডেট
+                        updateReferralStats(uid);
+                    }
+                });
+                
+                loadTasks();
+                loadVideoStats();
+                loadDollarInfo();
+                loadSellOptions();
+                showView('dashboard-view');
+            }
+
+            // রেফারেল স্ট্যাটিসটিক্স আপডেট - NEW FUNCTION
+            function updateReferralStats(userId) {
+                // রেফারেল ইউজারদের খুঁজে বের করুন
+                db.ref('users').orderByChild('referredBy').equalTo(userId).once('value').then(snapshot => {
+                    const referredUsers = snapshot.val();
+                    let totalReferrals = 0;
+                    let activeReferrals = 0;
+                    let inactiveReferrals = 0;
+                    let referralIncome = 0;
+                    
+                    if (referredUsers) {
+                        Object.values(referredUsers).forEach(user => {
+                            totalReferrals++;
+                            if (user.accountActive) {
+                                activeReferrals++;
+                            } else {
+                                inactiveReferrals++;
+                            }
+                        });
+                        
+                        // রেফারেল ইনকাম ক্যালকুলেট করুন
+                        referralIncome = activeReferrals * 10; // প্রতি একটিভ রেফারেলের জন্য ১০ টাকা
+                        
+                        // বিগ বোনাস চেক করুন
+                        if (activeReferrals >= 100) {
+                            // বিগ বোনাস দেওয়া হয়েছে কিনা চেক করুন
+                            db.ref('users/' + userId).once('value').then(userSnapshot => {
+                                const userData = userSnapshot.val();
+                                if (userData && !userData.bigBonusGiven) {
+                                    // বিগ বোনাস দিন
+                                    db.ref('users/' + userId).transaction(data => {
+                                        if (data) {
+                                            data.balance = (data.balance || 0) + 1000;
+                                            data.referralEarnings = (data.referralEarnings || 0) + 1000;
+                                            data.bigBonusGiven = true;
+                                        }
+                                        return data;
+                                    }).then(() => {
+                                        showNotification('অভিনন্দন! আপনি ১০০+ একটিভ রেফারেল সংগ্রহ করেছেন এবং ১০০০ টাকা বোনাস পেয়েছেন!', 'success');
+                                    });
+                                }
+                            });
+                        }
+                    }
+                    
+                    // UI আপডেট করুন
+                    document.getElementById('total-referrals').textContent = totalReferrals;
+                    document.getElementById('active-referrals').textContent = activeReferrals;
+                    document.getElementById('inactive-referrals').textContent = inactiveReferrals;
+                    document.getElementById('referral-income').textContent = referralIncome;
+                    
+                    // বিগ বোনাস প্রোগ্রেস আপডেট করুন
+                    document.getElementById('big-bonus-progress').textContent = activeReferrals;
+                    const progressPercent = Math.min((activeReferrals / 100) * 100, 100);
+                    document.getElementById('big-bonus-bar').style.width = progressPercent + '%';
+                });
+            }
+
+            // টাস্কস লোড
+            function loadTasks() {
+                db.ref('tasks').on('value', (snapshot) => {
+                    const tasks = snapshot.val();
+                    const trendingContainer = document.getElementById('trending-tasks');
+                    const allContainer = document.getElementById('all-tasks');
+                    
+                    if (tasks) {
+                        const activeTasks = Object.entries(tasks).filter(([id, task]) => task.active);
+                        
+                        // শুধুমাত্র টাস্কস কন্টেন্টে টাস্কগুলো দেখানো হবে
+                        allContainer.innerHTML = '';
+                        activeTasks.forEach(([taskId, task]) => {
+                            const taskElement = createTaskElement(taskId, task);
+                            allContainer.appendChild(taskElement);
+                        });
+                    }
+                    if (allContainer.innerHTML === '') allContainer.innerHTML = '<p>কোন টাস্ক পাওয়া যায়নি</p>';
+                });
+            }
+
+            // টাস্ক এলিমেন্ট ক্রিয়েট
+            function createTaskElement(taskId, task) {
+                const el = document.createElement('div');
+                el.className = 'task-item';
+                el.innerHTML = `
+                    <div class="task-icon"><i class="fas fa-tasks"></i></div>
+                    <div class="task-info">
+                        <div class="task-title">${task.title}</div>
+                        <div class="task-reward">রিওয়ার্ড: ${task.reward} টাকা</div>
+                    </div>`;
+                el.addEventListener('click', () => openTaskModal(taskId, task));
+                return el;
+            }
+
+            // টাস্ক মডাল ওপেন
+            async function openTaskModal(taskId, task) {
+                currentTaskId = taskId;
+                document.getElementById('task-modal-title').textContent = task.title;
+                const notice = (await db.ref('settings/taskNotice').once('value')).val() || 'টাস্কটি সঠিকভাবে কমপ্লিট করুন।';
+                document.getElementById('task-notice-content').textContent = notice;
+                showModal('task-modal');
+            }
+
+            // টাস্ক সাবমিট
+            submitTaskBtn.addEventListener('click', async () => {
+                const description = document.getElementById('task-description').value;
+                
+                if (!description) {
+                    return showNotification('দয়া করে টাস্ক কমপ্লিট করার বিবরণ দিন', 'error');
+                }
+                
+                await db.ref('taskSubmissions').push().set({
+                    userId: currentUser.uid, taskId: currentTaskId, description,
+                    status: 'pending', timestamp: Date.now()
+                });
+                
+                showNotification('টাস্ক সাবমিশন সফল!', 'success');
+                hideModals();
+                document.getElementById('task-description').value = '';
+            });
+
+            // ভিডিও স্ট্যাটস লোড
+            function loadVideoStats() {
+                if (!currentUser) return;
+                
+                db.ref('users/' + currentUser.uid).on('value', async (snapshot) => {
+                    const userData = snapshot.val();
+                    if (userData) {
+                        document.getElementById('videos-watched').textContent = userData.videosWatched || 0;
+                        document.getElementById('video-earnings').textContent = userData.videoEarnings || 0;
+                        
+                        const today = new Date().toDateString();
+                        const dailySnapshot = await db.ref(`userDailyVideos/${currentUser.uid}/${today}`).once('value');
+                        videosWatchedToday = dailySnapshot.val() || 0;
+                        
+                        document.getElementById('today-videos').textContent = videosWatchedToday;
+                        document.getElementById('max-videos').textContent = maxVideosPerDay;
+                        document.getElementById('video-progress').style.width = `${(videosWatchedToday / maxVideosPerDay) * 100}%`;
+                        
+                        if (videosWatchedToday >= maxVideosPerDay) {
+                            watchVideoBtn.disabled = true;
+                            watchVideoBtn.textContent = 'আজকের লিমিট শেষ';
+                            videoContainer.innerHTML = '<p>আজকের ভিডিও দেখা লিমিট শেষ।</p>';
+                        } else {
+                            watchVideoBtn.disabled = false;
+                            watchVideoBtn.innerHTML = '<i class="fas fa-play"></i> ভিডিও দেখুন';
+                        }
+                    }
+                });
+            }
+
+            // ভিডিও প্লে / অ্যাড দেখানো
+            function playVideo() {
+                if (videosWatchedToday >= maxVideosPerDay) {
+                    return showNotification('আজকের ভিডিও দেখা লিমিট শেষ', 'error');
+                }
+                
+                // অ্যাকাউন্ট একটিভ কিনা চেক
+                db.ref('users/' + currentUser.uid).once('value').then(snapshot => {
+                    const userData = snapshot.val();
+                    if (!userData || !userData.accountActive) {
+                        return showNotification('অ্যাকাউন্ট একটিভ না হলে ভিডিও দেখা যাবে না!', 'error');
+                    }
+                    
+                    watchVideoBtn.disabled = true;
+                    skipVideoBtn.disabled = true;
+                    videoContainer.innerHTML = `
+                        <div style="text-align: center; padding: 20px;">
+                            <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--primary); margin-bottom: 15px;"></i>
+                            <h3>ভিডিও লোড হচ্ছে...</h3>
+                            <p>অনুগ্রহ করে অপেক্ষা করুন।</p>
+                        </div>`;
+
+                    // Monetag SDK ব্যবহার করে ভিডিও দেখানো
+                    try {
+                        const showAdFunction = window['show_9973396'];
+                        
+                        if (typeof showAdFunction === 'function') {
+                            showAdFunction().then(() => {
+                                completeVideo();
+                            }).catch(error => {
+                                console.error('Video error:', error);
+                                showNotification('ভিডিও লোড করতে সমস্যা হয়েছে', 'error');
+                                watchVideoBtn.disabled = false;
+                                skipVideoBtn.disabled = false;
+                                videoContainer.innerHTML = '<p>ভিডিও দেখতে নিচের বাটনে ক্লিক করুন।</p>';
+                            });
+                        } else {
+                            console.error('Video SDK function not found.');
+                            showNotification('ভিডিও লোড করা যায়নি', 'error');
+                            watchVideoBtn.disabled = false;
+                            skipVideoBtn.disabled = false;
+                            videoContainer.innerHTML = '<p>ভিডিও দেখতে নিচের বাটনে ক্লিক করুন।</p>';
+                        }
+                    } catch (error) {
+                        console.error('Video SDK error:', error);
+                        showNotification('ভিডিও লোড করতে সমস্যা হয়েছে', 'error');
+                        watchVideoBtn.disabled = false;
+                        skipVideoBtn.disabled = false;
+                        videoContainer.innerHTML = '<p>ভিডিও দেখতে নিচের বাটনে ক্লিক করুন।</p>';
+                    }
+                });
+            }
+
+            function skipVideo() {
+                showNotification('পরবর্তী ভিডিও লোড হচ্ছে...', 'success');
+                playVideo();
+            }
+
+            function completeVideo() {
+                if (!currentUser) return;
+                
+                const today = new Date().toDateString();
+                db.ref(`userDailyVideos/${currentUser.uid}/${today}`).set(firebase.database.ServerValue.increment(1));
+                
+                db.ref('users/' + currentUser.uid).transaction(data => {
+                    if (data) {
+                        data.videosWatched = (data.videosWatched || 0) + 1;
+                        data.videoEarnings = (data.videoEarnings || 0) + videoReward;
+                        data.balance = (data.balance || 0) + videoReward;
+                    }
+                    return data;
+                });
+                
+                videoContainer.innerHTML = `
+                    <div style="text-align: center; padding: 20px;">
+                        <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--success); margin-bottom: 15px;"></i>
+                        <h3>সম্পূর্ণ!</h3>
+                        <p>আপনার একাউন্টে ${videoReward} টাকা যোগ হয়েছে।</p>
+                    </div>`;
+                
+                showNotification(`আপনি ${videoReward} টাকা পেয়েছেন!`, 'success');
+                watchVideoBtn.disabled = false;
+                skipVideoBtn.disabled = false;
+                loadVideoStats();
+            }
+
+            // ডলার তথ্য লোড
+            function loadDollarInfo() {
+                // ডলার রেট লোড
+                db.ref('settings/dollarRate').on('value', (snapshot) => {
+                    const rate = snapshot.val();
+                    if (rate) {
+                        dollarRate = rate;
+                        document.getElementById('dollar-rate').textContent = `1 USD = ${dollarRate} BDT`;
+                        const reverseRate = (1 / dollarRate).toFixed(4);
+                        document.getElementById('reverse-rate').textContent = `1 BDT = ${reverseRate} USD`;
+                    }
+                });
+                
+                // ডলার ফি লোড
+                db.ref('settings/dollarFee').on('value', (snapshot) => {
+                    const fee = snapshot.val();
+                    if (fee) {
+                        dollarFee = fee;
+                    }
+                });
+                
+                // ডলার নোটিশ লোড
+                db.ref('settings/dollarNotice').on('value', (snapshot) => {
+                    const notice = snapshot.val();
+                    if (notice) {
+                        document.getElementById('dollar-notice').textContent = notice;
+                    }
+                });
+                
+                // ডলার বাই নোটিশ লোড
+                db.ref('settings/buyDollarNotice').on('value', (snapshot) => {
+                    const notice = snapshot.val();
+                    if (notice) {
+                        document.getElementById('buy-dollar-notice').textContent = notice;
+                    }
+                });
+                
+                // ডলার সেল নোটিশ লোড
+                db.ref('settings/sellDollarNotice').on('value', (snapshot) => {
+                    const notice = snapshot.val();
+                    if (notice) {
+                        document.getElementById('sell-dollar-notice').textContent = notice;
+                    }
+                });
+                
+                // ডলার এড্রেস লোড
+                db.ref('settings/dollarAddress').on('value', (snapshot) => {
+                    const address = snapshot.val();
+                    if (address) {
+                        document.getElementById('dollar-address').textContent = address;
+                    }
+                });
+                
+                // পেমেন্ট নাম্বার লোড
+                db.ref('settings/paymentNumbers').on('value', (snapshot) => {
+                    const numbers = snapshot.val();
+                    if (numbers) {
+                        // এই নাম্বারগুলো বিভিন্ন মডালে ব্যবহার করা হবে
+                        window.paymentNumbers = numbers;
+                    }
+                });
+            }
+
+            // সেল অপশনস লোড
+            function loadSellOptions() {
+                const sellOptionsContainer = document.getElementById('sell-options');
+                sellOptionsContainer.innerHTML = '';
+                
+                const options = [
+                    { type: 'gmail', title: 'জিমেইল সেল', desc: 'জিমেইল একাউন্ট বিক্রি করুন', icon: 'fab fa-google', colorClass: 'gmail-icon' },
+                    { type: 'facebook', title: 'ফেসবুক সেল', desc: 'ফেসবুক একাউন্ট বিক্রি করুন', icon: 'fab fa-facebook-f', colorClass: 'facebook-icon' },
+                    { type: 'instagram', title: 'ইনস্টাগ্রাম সেল', desc: 'ইনস্টাগ্রাম একাউন্ট বিক্রি করুন', icon: 'fab fa-instagram', colorClass: 'instagram-icon' },
+                    { type: 'whatsapp', title: 'হোয়াটসঅ্যাপ সেল', desc: 'হোয়াটসঅ্যাপ একাউন্ট বিক্রি করুন', icon: 'fab fa-whatsapp', colorClass: 'whatsapp-icon' },
+                    { type: 'telegram', title: 'টেলিগ্রাম সেল', desc: 'টেলিগ্রাম একাউন্ট বিক্রি করুন', icon: 'fab fa-telegram', colorClass: 'telegram-icon' }
+                ];
+                
+                options.forEach(option => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'sell-option';
+                    optionElement.setAttribute('data-sell-type', option.type);
+                    optionElement.innerHTML = `
+                        <div class="sell-icon ${option.colorClass}">
+                            <i class="${option.icon}"></i>
+                        </div>
+                        <div class="sell-info">
+                            <div class="sell-title">${option.title}</div>
+                            <div class="sell-desc">${option.desc}</div>
+                        </div>
+                    `;
+                    optionElement.addEventListener('click', () => openSellModal(option.type));
+                    sellOptionsContainer.appendChild(optionElement);
+                });
+            }
+
+            // ডলার কিনুন মডাল সেটআপ
+            function setupBuyDollarModal() {
+                // পরিমাণ অপশন ইভেন্ট
+                document.querySelectorAll('#dollar-amounts .amount-option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        document.querySelectorAll('#dollar-amounts .amount-option').forEach(opt => opt.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        if (this.getAttribute('data-amount') === 'custom') {
+                            document.getElementById('custom-amount').classList.remove('hidden');
+                        } else {
+                            document.getElementById('custom-amount').classList.add('hidden');
+                            const amount = parseInt(this.getAttribute('data-amount'));
+                            calculateBuyAmount(amount);
+                        }
+                    });
+                });
+                
+                // কাস্টম পরিমাণ ইভেন্ট
+                document.getElementById('custom-amount').addEventListener('input', function() {
+                    const amount = parseInt(this.value) || 0;
+                    calculateBuyAmount(amount);
+                });
+                
+                // পেমেন্ট মেথড ইভেন্ট
+                document.querySelectorAll('#buy-dollar-modal .payment-method').forEach(method => {
+                    method.addEventListener('click', function() {
+                        document.querySelectorAll('#buy-dollar-modal .payment-method').forEach(m => m.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        const methodName = this.getAttribute('data-method');
+                        const methodNames = {
+                            'bkash': 'বিকাশ',
+                            'nagad': 'নগদ',
+                            'rocket': 'রকেট'
+                        };
+                        
+                        document.getElementById('payment-method-name').textContent = methodNames[methodName] || methodName;
+                        
+                        if (window.paymentNumbers && window.paymentNumbers[methodName]) {
+                            document.getElementById('payment-number').textContent = window.paymentNumbers[methodName];
+                            document.getElementById('payment-number-container').classList.remove('hidden');
+                        }
+                    });
+                });
+                
+                // পেমেন্ট নাম্বার কপি
+                document.getElementById('copy-payment-number').addEventListener('click', function() {
+                    navigator.clipboard.writeText(document.getElementById('payment-number').textContent)
+                        .then(() => showNotification('নাম্বার কপি করা হয়েছে!', 'success'))
+                        .catch(() => showNotification('কপি করতে ব্যর্থ!', 'error'));
+                });
+                
+                // ওয়ালেট অপশন ইভেন্ট
+                document.querySelectorAll('#buy-dollar-modal .wallet-option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        document.querySelectorAll('#buy-dollar-modal .wallet-option').forEach(opt => opt.classList.remove('active'));
+                        this.classList.add('active');
+                    });
+                });
+                
+                // প্রথম অপশন সিলেক্ট করুন
+                document.querySelector('#dollar-amounts .amount-option').click();
+                document.querySelector('#buy-dollar-modal .payment-method').click();
+                document.querySelector('#buy-dollar-modal .wallet-option').click();
+            }
+
+            // ডলার কিনুন পরিমাণ ক্যালকুলেশন
+            function calculateBuyAmount(amount) {
+                const total = (amount * dollarRate) + dollarFee;
+                document.getElementById('buy-calculation').textContent = total + ' BDT';
+                document.getElementById('payment-amount').textContent = total;
+            }
+
+            // ডলার বিক্রি করুন মডাল সেটআপ
+            function setupSellDollarModal() {
+                // পরিমাণ অপশন ইভেন্ট
+                document.querySelectorAll('#sell-dollar-amounts .amount-option').forEach(option => {
+                    option.addEventListener('click', function() {
+                        document.querySelectorAll('#sell-dollar-amounts .amount-option').forEach(opt => opt.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        if (this.getAttribute('data-amount') === 'custom') {
+                            document.getElementById('custom-sell-amount').classList.remove('hidden');
+                        } else {
+                            document.getElementById('custom-sell-amount').classList.add('hidden');
+                            const amount = parseInt(this.getAttribute('data-amount'));
+                            calculateSellAmount(amount);
+                        }
+                    });
+                });
+                
+                // কাস্টম পরিমাণ ইভেন্ট
+                document.getElementById('custom-sell-amount').addEventListener('input', function() {
+                    const amount = parseInt(this.value) || 0;
+                    calculateSellAmount(amount);
+                });
+                
+                // ডলার এড্রেস কপি
+                document.getElementById('copy-dollar-address').addEventListener('click', function() {
+                    navigator.clipboard.writeText(document.getElementById('dollar-address').textContent)
+                        .then(() => showNotification('এড্রেস কপি করা হয়েছে!', 'success'))
+                        .catch(() => showNotification('কপি করতে ব্যর্থ!', 'error'));
+                });
+                
+                // পেমেন্ট মেথড ইভেন্ট
+                document.querySelectorAll('#sell-dollar-modal .payment-method').forEach(method => {
+                    method.addEventListener('click', function() {
+                        document.querySelectorAll('#sell-dollar-modal .payment-method').forEach(m => m.classList.remove('active'));
+                        this.classList.add('active');
+                    });
+                });
+                
+                // প্রথম অপশন সিলেক্ট করুন
+                document.querySelector('#sell-dollar-amounts .amount-option').click();
+                document.querySelector('#sell-dollar-modal .payment-method').click();
+            }
+
+            // ডলার বিক্রি করুন পরিমাণ ক্যালকুলেশন
+            function calculateSellAmount(amount) {
+                const total = (amount * dollarRate) - dollarFee;
+                document.getElementById('sell-calculation').textContent = total + ' BDT';
+            }
+
+            // অ্যাকাউন্ট একটিভেশন মডাল সেটআপ
+            function setupActivateAccountModal() {
+                // পেমেন্ট মেথড ইভেন্ট
+                document.querySelectorAll('#activate-account-modal .payment-method').forEach(method => {
+                    method.addEventListener('click', function() {
+                        document.querySelectorAll('#activate-account-modal .payment-method').forEach(m => m.classList.remove('active'));
+                        this.classList.add('active');
+                        
+                        const methodName = this.getAttribute('data-method');
+                        const methodNames = {
+                            'bkash': 'বিকাশ',
+                            'nagad': 'নগদ',
+                            'rocket': 'রকেট'
+                        };
+                        
+                        document.getElementById('activate-payment-method-name').textContent = methodNames[methodName] || methodName;
+                        
+                        // Set the payment number based on the selected method
+                        let paymentNumber = '';
+                        if (methodName === 'bkash') {
+                            paymentNumber = '01728932957';
+                        } else if (methodName === 'nagad') {
+                            paymentNumber = '01602590491';
+                        } else if (methodName === 'rocket') {
+                            paymentNumber = '01602590491';
+                        }
+                        
+                        document.getElementById('activate-payment-number').textContent = paymentNumber;
+                        document.getElementById('activate-payment-number-container').classList.remove('hidden');
+                    });
+                });
+                
+                // পেমেন্ট নাম্বার কপি
+                document.getElementById('copy-activate-payment-number').addEventListener('click', function() {
+                    navigator.clipboard.writeText(document.getElementById('activate-payment-number').textContent)
+                        .then(() => showNotification('নাম্বার কপি করা হয়েছে!', 'success'))
+                        .catch(() => showNotification('কপি করতে ব্যর্থ!', 'error'));
+                });
+                
+                // প্রথম অপশন সিলেক্ট করুন
+                document.querySelector('#activate-account-modal .payment-method').click();
+                
+                // অ্যাকাউন্ট একটিভেশন ফি লোড
+                db.ref('settings/accountActivationFee').on('value', (snapshot) => {
+                    const fee = snapshot.val();
+                    if (fee) {
+                        accountActivationFee = fee;
+                        document.getElementById('activate-account-notice').textContent = 
+                            `অ্যাকাউন্ট একটিভেশন ফি: ${accountActivationFee} টাকা। একবার একটিভ হলে আর একটিভ করতে হবে না। ভুল তথ্য দিলে অ্যাকাউন্ট ব্যান হতে পারে।`;
+                    }
+                });
+            }
+
+            // ডলার কিনুন রিকোয়েস্ট সাবমিট
+            function submitBuyDollarRequest() {
+                const amountOption = document.querySelector('#dollar-amounts .amount-option.active');
+                let amount = 0;
+                
+                if (amountOption.getAttribute('data-amount') === 'custom') {
+                    amount = parseInt(document.getElementById('custom-amount').value) || 0;
+                } else {
+                    amount = parseInt(amountOption.getAttribute('data-amount')) || 0;
+                }
+                
+                if (amount <= 0) {
+                    return showNotification('দয়া করে সঠিক পরিমাণ নির্বাচন করুন', 'error');
+                }
+                
+                const paymentMethod = document.querySelector('#buy-dollar-modal .payment-method.active');
+                if (!paymentMethod) {
+                    return showNotification('দয়া করে পেমেন্ট মেথড নির্বাচন করুন', 'error');
+                }
+                
+                const walletOption = document.querySelector('#buy-dollar-modal .wallet-option.active');
+                if (!walletOption) {
+                    return showNotification('দয়া করে ওয়ালেট নির্বাচন করুন', 'error');
+                }
+                
+                const walletName = document.getElementById('wallet-name').value;
+                if (!walletName) {
+                    return showNotification('দয়া করে ওয়ালেটের নাম লিখুন', 'error');
+                }
+                
+                const walletAddress = document.getElementById('wallet-address').value;
+                if (!walletAddress) {
+                    return showNotification('দয়া করে ওয়ালেট এড্রেস লিখুন', 'error');
+                }
+                
+                const senderNumber = document.getElementById('sender-number').value;
+                if (!senderNumber) {
+                    return showNotification('দয়া করে আপনার নাম্বার লিখুন', 'error');
+                }
+                
+                const transactionId = document.getElementById('transaction-id').value;
+                if (!transactionId) {
+                    return showNotification('দয়া করে ট্রানজেকশন আইডি লিখুন', 'error');
+                }
+                
+                const totalAmount = (amount * dollarRate) + dollarFee;
+                
+                db.ref('dollarBuyRequests').push().set({
+                    userId: currentUser.uid,
+                    amount: amount,
+                    totalAmount: totalAmount,
+                    paymentMethod: paymentMethod.getAttribute('data-method'),
+                    walletType: walletOption.getAttribute('data-wallet'),
+                    walletName: walletName,
+                    walletAddress: walletAddress,
+                    senderNumber: senderNumber,
+                    transactionId: transactionId,
+                    status: 'pending',
+                    timestamp: Date.now()
+                }).then(() => {
+                    showNotification('ডলার কেনার রিকোয়েস্ট সাবমিট করা হয়েছে!', 'success');
+                    hideModals();
+                }).catch(error => {
+                    showNotification('রিকোয়েস্ট সাবমিট করতে সমস্যা: ' + error.message, 'error');
+                });
+            }
+
+            // ডলার বিক্রি রিকোয়েস্ট সাবমিট
+            function submitSellDollarRequest() {
+                const amountOption = document.querySelector('#sell-dollar-amounts .amount-option.active');
+                let amount = 0;
+                
+                if (amountOption.getAttribute('data-amount') === 'custom') {
+                    amount = parseInt(document.getElementById('custom-sell-amount').value) || 0;
+                } else {
+                    amount = parseInt(amountOption.getAttribute('data-amount')) || 0;
+                }
+                
+                if (amount <= 0) {
+                    return showNotification('দয়া করে সঠিক পরিমাণ নির্বাচন করুন', 'error');
+                }
+                
+                const paymentMethod = document.querySelector('#sell-dollar-modal .payment-method.active');
+                if (!paymentMethod) {
+                    return showNotification('দয়া করে পেমেন্ট মেথড নির্বাচন করুন', 'error');
+                }
+                
+                const receiverNumber = document.getElementById('receiver-number').value;
+                if (!receiverNumber) {
+                    return showNotification('দয়া করে আপনার নাম্বার লিখুন', 'error');
+                }
+                
+                const transactionId = document.getElementById('dollar-transaction-id').value;
+                if (!transactionId) {
+                    return showNotification('দয়া করে ট্রানজেকশন আইডি লিখুন', 'error');
+                }
+                
+                const totalAmount = (amount * dollarRate) - dollarFee;
+                
+                db.ref('dollarSellRequests').push().set({
+                    userId: currentUser.uid,
+                    amount: amount,
+                    totalAmount: totalAmount,
+                    paymentMethod: paymentMethod.getAttribute('data-method'),
+                    receiverNumber: receiverNumber,
+                    transactionId: transactionId,
+                    status: 'pending',
+                    timestamp: Date.now()
+                }).then(() => {
+                    showNotification('ডলার বিক্রির রিকোয়েস্ট সাবমিট করা হয়েছে!', 'success');
+                    hideModals();
+                }).catch(error => {
+                    showNotification('রিকোয়েস্ট সাবমিট করতে সমস্যা: ' + error.message, 'error');
+                });
+            }
+
+            // হিস্টোরি লোড
+            function loadHistory() {
+                if (!currentUser) return;
+                
+                const historyList = document.getElementById('history-list');
+                historyList.innerHTML = '<p>লোড হচ্ছে...</p>';
+                
+                // সকল হিস্টোরি একসাথে লোড
+                Promise.all([
+                    db.ref('withdrawRequests').orderByChild('userId').equalTo(currentUser.uid).once('value'),
+                    db.ref('dollarBuyRequests').orderByChild('userId').equalTo(currentUser.uid).once('value'),
+                    db.ref('dollarSellRequests').orderByChild('userId').equalTo(currentUser.uid).once('value'),
+                    db.ref('accountActivationRequests').orderByChild('userId').equalTo(currentUser.uid).once('value'),
+                    db.ref('sellRequests').orderByChild('userId').equalTo(currentUser.uid).once('value'),
+                    db.ref('taskSubmissions').orderByChild('userId').equalTo(currentUser.uid).once('value')
+                ]).then(results => {
+                    const allHistory = [];
+                    
+                    // উত্তোলন হিস্টোরি
+                    const withdraws = results[0].val();
+                    if (withdraws) {
+                        Object.entries(withdraws).forEach(([id, item]) => {
+                            allHistory.push({
+                                type: 'উত্তোলন',
+                                amount: item.amount,
+                                details: `${item.paymentMethod} - ${item.receiverNumber}`,
+                                status: item.status,
+                                timestamp: item.timestamp
+                            });
+                        });
+                    }
+                    
+                    // ডলার কেনা হিস্টোরি
+                    const dollarBuys = results[1].val();
+                    if (dollarBuys) {
+                        Object.entries(dollarBuys).forEach(([id, item]) => {
+                            allHistory.push({
+                                type: 'ডলার কেনা',
+                                amount: item.amount,
+                                details: `${item.paymentMethod} - ${item.totalAmount} BDT`,
+                                status: item.status,
+                                timestamp: item.timestamp
+                            });
+                        });
+                    }
+                    
+                    // ডলার বিক্রি হিস্টোরি
+                    const dollarSells = results[2].val();
+                    if (dollarSells) {
+                        Object.entries(dollarSells).forEach(([id, item]) => {
+                            allHistory.push({
+                                type: 'ডলার বিক্রি',
+                                amount: item.amount,
+                                details: `${item.paymentMethod} - ${item.totalAmount} BDT`,
+                                status: item.status,
+                                timestamp: item.timestamp
+                            });
+                        });
+                    }
+                    
+                    // অ্যাকাউন্ট একটিভেশন হিস্টোরি
+                    const activations = results[3].val();
+                    if (activations) {
+                        Object.entries(activations).forEach(([id, item]) => {
+                            allHistory.push({
+                                type: 'অ্যাকাউন্ট একটিভেশন',
+                                amount: accountActivationFee,
+                                details: `${item.paymentMethod}`,
+                                status: item.status,
+                                timestamp: item.timestamp
+                            });
+                        });
+                    }
+                    
+                    // একাউন্ট সেল হিস্টোরি
+                    const sells = results[4].val();
+                    if (sells) {
+                        Object.entries(sells).forEach(([id, item]) => {
+                            allHistory.push({
+                                type: `${item.type} সেল`,
+                                amount: item.amount || 'N/A',
+                                details: item.email || item.type,
+                                status: item.status,
+                                timestamp: item.timestamp
+                            });
+                        });
+                    }
+                    
+                    // টাস্ক সাবমিশন হিস্টোরি
+                    const tasks = results[5].val();
+                    if (tasks) {
+                        Object.entries(tasks).forEach(([id, item]) => {
+                            // Get task name
+                            db.ref('tasks/' + item.taskId).once('value').then(taskSnapshot => {
+                                const task = taskSnapshot.val();
+                                const taskName = task ? task.title : 'Unknown Task';
+                                
+                                allHistory.push({
+                                    type: `টাস্ক - ${taskName}`,
+                                    amount: task ? task.reward : 0,
+                                    details: item.description,
+                                    status: item.status,
+                                    timestamp: item.timestamp
+                                });
+                            });
+                        });
+                    }
+                    
+                    // তারিখ অনুসারে সাজানো
+                    allHistory.sort((a, b) => b.timestamp - a.timestamp);
+                    
+                    // UI আপডেট
+                    if (allHistory.length === 0) {
+                        historyList.innerHTML = '<p>কোন হিস্টোরি পাওয়া যায়নি</p>';
+                    } else {
+                        historyList.innerHTML = '';
+                        allHistory.forEach(item => {
+                            const date = new Date(item.timestamp);
+                            const historyItem = document.createElement('div');
+                            historyItem.className = 'history-item';
+                            
+                            let statusClass = '';
+                            if (item.status === 'approved') statusClass = 'status-approved';
+                            else if (item.status === 'rejected') statusClass = 'status-rejected';
+                            else statusClass = 'status-pending';
+                            
+                            historyItem.innerHTML = `
+                                <div class="history-header">
+                                    <div class="history-type">${item.type}</div>
+                                    <div class="history-amount">${item.amount} ${item.type.includes('ডলার') ? 'USD' : 'টাকা'}</div>
+                                </div>
+                                <div class="history-details">
+                                    <div>${item.details}</div>
+                                    <div class="history-status ${statusClass}">${item.status === 'approved' ? 'অনুমোদিত' : item.status === 'rejected' ? 'বাতিল' : 'মুলতুবি'}</div>
+                                </div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 5px;">
+                                    ${date.toLocaleDateString('bn-BD')} ${date.toLocaleTimeString('bn-BD')}
+                                </div>
+                            `;
+                            
+                            historyList.appendChild(historyItem);
+                        });
+                    }
+                });
+            }
+
+            async function openSellModal(sellType) {
+                currentSellType = sellType;
+                const modalTitle = document.getElementById('sell-modal-title');
+                const noticeContent = document.getElementById('sell-notice-content');
+                const formContent = document.getElementById('sell-form-content');
+                
+                const titles = {
+                    'gmail': 'জিমেইল সেল', 'facebook': 'ফেসবুক সেল', 'instagram': 'ইনস্টাগ্রাম সেল',
+                    'whatsapp': 'হোয়াটসঅ্যাপ সেল', 'telegram': 'টেলিগ্রাম সেল'
+                };
+                modalTitle.textContent = titles[sellType] || 'একাউন্ট সেল';
+                
+                // Load sell notice from Firebase
+                const notice = (await db.ref(`sellOptions/${sellType}/notice`).once('value')).val() || 'একাউন্টের তথ্য দিন।';
+                noticeContent.textContent = notice;
+                
+                if (['gmail', 'facebook', 'instagram'].includes(sellType)) {
+                    formContent.innerHTML = `
+                        <div class="form-group">
+                            <label class="form-label" for="account-email">ইমেইল</label>
+                            <input type="email" id="account-email" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="account-password">পাসওয়ার্ড</label>
+                            <input type="password" id="account-password" class="form-input" required>
+                        </div>
+                        <button id="submit-sell-btn" class="btn btn-primary btn-block">সাবমিট করুন</button>`;
+                    document.getElementById('submit-sell-btn').addEventListener('click', submitSellForm);
+                } else {
+                    // Load contact links from Firebase
+                    const contactLinks = (await db.ref('settings/contactLinks').once('value')).val() || {};
+                    
+                    formContent.innerHTML = `
+                        <div class="sell-notice">
+                            <p>একাউন্ট সেল করতে নিচের মাধ্যমে যোগাযোগ করুন এবং আপনার একাউন্টের তথ্য দিন:</p>
+                        </div>
+                        <div class="contact-options">
+                            <div class="contact-option" data-contact="whatsapp">
+                                <div class="contact-icon whatsapp-contact">
+                                    <i class="fab fa-whatsapp"></i>
+                                </div>
+                                <div class="contact-info">
+                                    <div class="contact-title">হোয়াটসঅ্যাপ</div>
+                                    <div class="contact-desc">হোয়াটসঅ্যাপে মেসেজ করুন</div>
+                                </div>
+                            </div>
+                            <div class="contact-option" data-contact="telegram">
+                                <div class="contact-icon telegram-contact">
+                                    <i class="fab fa-telegram"></i>
+                                </div>
+                                <div class="contact-info">
+                                    <div class="contact-title">টেলিগ্রাম</div>
+                                    <div class="contact-desc">টেলিগ্রামে মেসেজ করুন</div>
+                                </div>
+                            </div>
+                            <div class="contact-option" data-contact="messenger">
+                                <div class="contact-icon messenger-contact">
+                                    <i class="fab fa-facebook-messenger"></i>
+                                </div>
+                                <div class="contact-info">
+                                    <div class="contact-title">মেসেঞ্জার</div>
+                                    <div class="contact-desc">ফেসবুক মেসেঞ্জারে মেসেজ করুন</div>
+                                </div>
+                            </div>
+                        </div>`;
+                    
+                    document.querySelectorAll('.contact-option').forEach(opt => {
+                        opt.addEventListener('click', () => {
+                            const contactType = opt.getAttribute('data-contact');
+                            const link = contactLinks[contactType];
+                            if (link) {
+                                window.open(link, '_blank');
+                            } else {
+                                showNotification('এই মাধ্যমে এখনই যোগাযোগ করা যাচ্ছে না', 'error');
+                            }
+                        });
+                    });
+                }
+                showModal('sell-modal');
+            }
+
+            // সেল ফর্ম সাবমিট - UPDATED
+            function submitSellForm() {
+                const email = document.getElementById('account-email').value;
+                const password = document.getElementById('account-password').value;
+                if (!email || !password) return showNotification('দয়া করে সকল তথ্য দিন', 'error');
+                
+                // Determine the amount based on account type
+                let amount = 0;
+                if (currentSellType === 'gmail') amount = 100;
+                else if (currentSellType === 'facebook') amount = 150;
+                else if (currentSellType === 'instagram') amount = 120;
+                
+                // এডমিন প্যানেলে ইমেইল এবং পাসওয়ার্ড সহ ডেটা সেভ করুন
+                db.ref('sellRequests').push().set({
+                    userId: currentUser.uid, 
+                    type: currentSellType, 
+                    email: email, 
+                    password: password, // পাসওয়ার্ডও সেভ হবে
+                    amount: amount,
+                    status: 'pending', 
+                    timestamp: Date.now()
+                }).then(() => {
+                    showNotification('সেল রিকোয়েস্ট সাবমিট করা হয়েছে! এডমিন রিভিউ করবেন।', 'success');
+                    hideModals();
+                }).catch(error => {
+                    showNotification('রিকোয়েস্ট সাবমিট করতে সমস্যা: ' + error.message, 'error');
+                });
+            }
+
+            function loadLeaderboard() {
+                const createLeaderboard = (boardId, orderBy, valueSuffix) => {
+                    db.ref('users').orderByChild(orderBy).limitToLast(10).on('value', (snapshot) => {
+                        const board = document.getElementById(boardId);
+                        board.innerHTML = '';
+                        const users = snapshot.val();
+                        if (users) {
+                            const sortedUsers = Object.values(users).sort((a, b) => (b[orderBy] || 0) - (a[orderBy] || 0));
+                            sortedUsers.forEach((user, index) => {
+                                const rank = index + 1;
+                                const rankClass = rank <= 3 ? `rank-${rank}` : 'rank-other';
+                                board.innerHTML += `
+                                    <div class="leaderboard-item">
+                                        <div class="leaderboard-rank ${rankClass}">${rank}</div>
+                                        <div class="leaderboard-info">
+                                            <div class="leaderboard-name">${user.name}</div>
+                                            <div class="leaderboard-value">${user[orderBy] || 0} ${valueSuffix}</div>
+                                        </div>
+                                    </div>`;
+                            });
+                        } else {
+                            board.innerHTML = '<p>কোন ডেটা পাওয়া যায়নি</p>';
+                        }
+                    });
+                };
+                createLeaderboard('earners-board', 'balance', 'টাকা');
+                createLeaderboard('referrers-board', 'referrals', 'রেফারেল');
+            }
+            
+            // অ্যাকাউন্ট একটিভেশন মডাল সেটআপ কল
+            setupActivateAccountModal();
+        });
+    </script>
+</body>
+</html>
